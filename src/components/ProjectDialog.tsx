@@ -85,6 +85,7 @@ export function ProjectDialog({ project, onClose }: Props) {
               <Txt>{project.summary}</Txt>
             </p>
 
+            {project.highlights && (
             <div>
               <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted">Highlights</h3>
               <ul className="mt-4 space-y-3">
@@ -98,6 +99,30 @@ export function ProjectDialog({ project, onClose }: Props) {
                 ))}
               </ul>
             </div>
+            )}
+
+            {project.sections?.map((s) => (
+              <div key={s.heading}>
+                <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted">{s.heading}</h3>
+                {s.paragraphs?.map((t) => (
+                  <p key={t} className="mt-3">
+                    <Txt>{t}</Txt>
+                  </p>
+                ))}
+                {s.bullets && (
+                  <ul className="mt-3 space-y-3">
+                    {s.bullets.map((b) => (
+                      <li key={b} className="flex gap-3">
+                        <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                        <span>
+                          <Txt>{b}</Txt>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
 
             <ul aria-label="Technologies" className="flex flex-wrap gap-2">
               {project.tags.map((t) => (

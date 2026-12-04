@@ -92,7 +92,17 @@ if (projects) {
       else ids.add(p.id)
       for (const k of ['title', 'summary', 'status']) str('projects.json', `${at}.${k}`, p[k])
       strList('projects.json', `${at}.tags`, p.tags)
-      strList('projects.json', `${at}.highlights`, p.highlights)
+      if (p.highlights === undefined && p.sections === undefined) errors.push(`projects.json: ${at} needs highlights or sections`)
+      if (p.highlights !== undefined) strList('projects.json', `${at}.highlights`, p.highlights)
+      if (p.sections !== undefined) {
+        if (!Array.isArray(p.sections) || !p.sections.length) errors.push(`projects.json: ${at}.sections must be a non-empty list`)
+        else p.sections.forEach((s, k) => {
+          str('projects.json', `${at}.sections[${k}].heading`, s.heading)
+          if (s.paragraphs === undefined && s.bullets === undefined) errors.push(`projects.json: ${at}.sections[${k}] needs paragraphs or bullets`)
+          if (s.paragraphs !== undefined) strList('projects.json', `${at}.sections[${k}].paragraphs`, s.paragraphs)
+          if (s.bullets !== undefined) strList('projects.json', `${at}.sections[${k}].bullets`, s.bullets)
+        })
+      }
       if (!Array.isArray(p.links)) errors.push(`projects.json: ${at}.links must be a list (it can be empty)`)
       else p.links.forEach((l, j) => { str('projects.json', `${at}.links[${j}].label`, l.label); url('projects.json', `${at}.links[${j}].href`, l.href) })
       if (!p.media || typeof p.media !== 'object') errors.push(`projects.json: ${at}.media must be an object (it can be empty)`)

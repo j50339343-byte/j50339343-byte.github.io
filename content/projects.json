@@ -76,19 +76,75 @@
     {
       "id": "iot-platform-ai-agents",
       "title": "AI agent development for an industrial IoT platform",
-      "summary": "Development of AI agents that work with an industrial IoT platform. The details are kept general.",
-      "status": "Details kept general",
+      "summary": "A proof of concept that connects Claude-based AI agents to an industrial application platform, so users can ask about enterprise quality information in natural language instead of navigating the application or querying backend data.",
+      "status": "Proof of concept, details kept general",
       "tags": [
+        "Claude + MCP",
         "Industrial IoT",
-        "AI agents"
-      ],
-      "highlights": [
-        "Designing and building AI agents for use with an industrial IoT platform.",
-        "Details of the systems, data and organisation involved are intentionally left out."
+        "AI agents",
+        "skills.md",
+        "JavaScript services",
+        "Database integration"
       ],
       "links": [],
       "media": {},
-      "placeholder": false
+      "placeholder": false,
+      "sections": [
+        {
+          "heading": "Overview",
+          "paragraphs": [
+            "I built a proof of concept that integrates Claude-based AI agents with an industrial application platform. Users interact with enterprise quality-related information in natural language, instead of navigating the application or querying backend data by hand."
+          ]
+        },
+        {
+          "heading": "Problem and solution",
+          "paragraphs": [
+            "Problem: getting at quality information meant navigating the application manually or querying the backend data.",
+            "Solution: the agent takes a question in natural language and uses Model Context Protocol (MCP) tools to reach backend capabilities. The tools invoke the platform's JavaScript services, which retrieve the information from the database, and the agent then generates the answer."
+          ]
+        },
+        {
+          "heading": "Technology stack",
+          "bullets": [
+            "Claude (large language model)",
+            "Model Context Protocol (MCP): namespaces and tools",
+            "skills.md: domain-specific instructions for the agent",
+            "An industrial IoT application platform and its JavaScript services",
+            "Database integration"
+          ]
+        },
+        {
+          "heading": "My technical contributions",
+          "bullets": [
+            "Explored and implemented the Claude-to-platform agent integration as a proof of concept.",
+            "Worked on the MCP namespace and tool integration.",
+            "Developed domain-specific skills.md instructions for the agent.",
+            "Integrated MCP tool execution with the platform's JavaScript services.",
+            "Enabled the agent to retrieve backend quality information through tool calls.",
+            "Tested the agent's behaviour, tool selection and response accuracy."
+          ]
+        },
+        {
+          "heading": "Engineering challenges",
+          "bullets": [
+            "Excessive tool selection and unnecessary tool calls.",
+            "Hallucinated responses.",
+            "Stale database information.",
+            "Incorrect date assumptions.",
+            "Limitations in following skills.md instructions.",
+            "Slow response and execution time."
+          ]
+        },
+        {
+          "heading": "Learnings",
+          "bullets": [
+            "For an agent like this, tool selection, grounding in real data, and speed need the most attention, and a proof of concept is a good way to find that out.",
+            "Excessive tool use adds unnecessary calls and slows responses, so which tools an agent can reach, and how they are described, need deliberate design.",
+            "An instruction file such as skills.md guides an agent but is not guaranteed to be followed, so important behaviour should not depend on instructions alone.",
+            "Stale data and wrong date assumptions both lead to wrong answers, so answers about data should rest on fresh tool results with dates stated explicitly."
+          ]
+        }
+      ]
     }
   ]
 }

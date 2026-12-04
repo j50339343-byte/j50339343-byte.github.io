@@ -42,7 +42,7 @@ Add an object to `items` in `content/projects.json`:
   "summary": "One or two sentences, shown on the card.",
   "status": "Personal project",             // a short label above the title
   "tags": ["Python", "LLM"],                // the card shows the first four
-  "highlights": ["A factual statement.", "Another one."],
+  "highlights": ["A factual statement.", "Another one."],   // a short bullet list; and/or "sections": [{ "heading": "Overview", "paragraphs": ["..."], "bullets": ["..."] }]
   "links": [{ "label": "Source code", "href": "https://github.com/..." }],   // may be []
   "media": {                                // either or both; may be {}
     "architecture": { "src": "images/projects/my-project/architecture.svg", "width": 1000, "height": 440, "alt": "What the diagram shows", "caption": "Optional caption" },

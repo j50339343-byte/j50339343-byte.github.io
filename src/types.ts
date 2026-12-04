@@ -41,13 +41,22 @@ export interface ProjectLink {
   href: string
 }
 
+export interface ProjectSection {
+  heading: string
+  paragraphs?: string[]
+  bullets?: string[]
+}
+
 export interface Project {
   id: string
   title: string
   summary: string
   status: string
   tags: string[]
-  highlights: string[]
+  /** A short bullet list. Use this or `sections` (or both). */
+  highlights?: string[]
+  /** Titled sections for a longer write-up: overview, problem and solution, contributions, and so on. */
+  sections?: ProjectSection[]
   links: ProjectLink[]
   media: { architecture?: MediaImage; screenshot?: MediaImage }
   placeholder: boolean

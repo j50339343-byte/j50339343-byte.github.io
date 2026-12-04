@@ -100,6 +100,21 @@ try {
   check('Esc closes the dialog', await ev("document.querySelector('dialog').open === false"))
   check('focus returns to the card that opened it', await ev("document.activeElement === document.querySelector('#projects article button')"))
 
+  // every project's dialog opens with content, and has no horizontal overflow
+  await ev("window.scrollTo(0, document.getElementById('projects').offsetTop - 80)")
+  const nProjects = await ev("document.querySelectorAll('#projects article button').length")
+  let allOpen = true
+  for (let i = 0; i < nProjects; i++) {
+    await ev(`(() => { const b = document.querySelectorAll('#projects article button')[${i}]; b.focus(); b.click(); return true })()`)
+    await sleep(300)
+    const ok = await ev("(() => { const d = document.querySelector('dialog'); return d.open && d.querySelectorAll('h3').length >= 1 && d.scrollWidth <= d.clientWidth + 1 })()")
+    if (!ok) allOpen = false
+    if (i === nProjects - 1) await shot('dialog-last-light.png', false)
+    await key('Escape', 'Escape', 27)
+    await sleep(250)
+  }
+  check(`all ${nProjects} project dialogs open with content and do not overflow`, allOpen)
+
   // 4. theme toggle
   const before = await ev("document.documentElement.classList.contains('dark')")
   await ev("document.querySelector('header button[aria-label^=\"Switch to\"]').click()")
