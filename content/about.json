@@ -1,12 +1,13 @@
 {
   "paragraphs": [
-    "[Paragraph 1: how you got into AI engineering and software development.]",
-    "[Paragraph 2: the kinds of problems you work on and what you care about when you build them.]",
-    "[Paragraph 3: what you are exploring now. Keep employers and internal systems generic.]"
+    "I am an AI engineer and software developer. I work on LLM applications, agent systems built on the Model Context Protocol (MCP), and the automation and tooling around them.",
+    "What I care about most is building AI systems that are honest about their limits: constraining a model to valid choices, checking what it produces, and refusing to claim an accuracy that nobody has verified. My classification project, qissue, is built around exactly that.",
+    "Recently I have been building local, open-source AI setups (a model, a gateway and an MCP tool server running on a laptop with mocked data) and measuring how much of a model's gain really comes from the model, and how much from the training data."
   ],
   "interests": [
     "AI and LLM engineering",
     "Agents and MCP",
+    "Evaluation and trustworthy ML",
     "Automation",
     "Software engineering"
   ]
