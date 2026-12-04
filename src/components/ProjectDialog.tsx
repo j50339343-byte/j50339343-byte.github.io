@@ -11,7 +11,10 @@ interface Props {
 
 function Figure({ img }: { img: MediaImage }) {
   return (
+    <div>
+      {img.title && <h3 className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-muted">{img.title}</h3>}
     <figure className="overflow-hidden rounded-xl border border-line bg-white">
+      <a href={asset(img.src)} target="_blank" rel="noopener noreferrer" aria-label={`Open the full-size image in a new tab: ${img.alt}`} className="block">
       <img
         src={asset(img.src)}
         width={img.width}
@@ -19,10 +22,16 @@ function Figure({ img }: { img: MediaImage }) {
         alt={img.alt}
         loading="lazy"
         decoding="async"
-        className="mx-auto h-auto max-h-[70vh] w-auto max-w-full object-contain"
+        className="mx-auto h-auto max-h-[70vh] w-auto max-w-full cursor-zoom-in object-contain"
       />
-      {img.caption && <figcaption className="border-t border-line bg-surface px-4 py-2 text-sm text-muted">{img.caption}</figcaption>}
+      </a>
+      {img.caption && (
+        <figcaption className="border-t border-line bg-surface px-4 py-2 text-sm text-muted">
+          {img.caption} <span className="whitespace-nowrap">Click the image to open it full size.</span>
+        </figcaption>
+      )}
     </figure>
+    </div>
   )
 }
 
@@ -127,6 +136,9 @@ export function ProjectDialog({ project, onClose }: Props) {
               </div>
             ))}
 
+            {!project.architectureFirst && project.media.architecture && <Figure img={project.media.architecture} />}
+            {project.media.screenshot && <Figure img={project.media.screenshot} />}
+
             <div>
               <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted">Technology stack</h3>
               <ul className="mt-4 flex flex-wrap gap-2">
@@ -138,8 +150,6 @@ export function ProjectDialog({ project, onClose }: Props) {
               </ul>
             </div>
 
-            {!project.architectureFirst && project.media.architecture && <Figure img={project.media.architecture} />}
-            {project.media.screenshot && <Figure img={project.media.screenshot} />}
 
             {project.links.length > 0 && (
               <ul className="flex flex-wrap gap-3">

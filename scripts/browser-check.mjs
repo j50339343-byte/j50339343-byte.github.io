@@ -113,6 +113,9 @@ try {
       await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 2600, deviceScaleFactor: 1, mobile: false })
       await sleep(250)
       await shot('dialog-last-light.png', false)
+      await ev("document.querySelector('dialog').scrollTo(0, 1e6)")
+      await sleep(300)
+      await shot('dialog-last-bottom.png', false)
       await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false })
     }
     await key('Escape', 'Escape', 27)

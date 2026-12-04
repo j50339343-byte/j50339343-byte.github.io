@@ -45,6 +45,7 @@ function image(file, path, m) {
   for (const k of ['width', 'height']) if (!Number.isInteger(m[k]) || m[k] <= 0) errors.push(`${file}: ${path}.${k} must be a positive integer (it reserves space, so the layout does not jump)`)
   str(file, `${path}.alt`, m.alt)
   str(file, `${path}.caption`, m.caption, { optional: true })
+  str(file, `${path}.title`, m.title, { optional: true })
 }
 
 const site = read('site.json')

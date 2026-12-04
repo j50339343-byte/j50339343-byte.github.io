@@ -37,7 +37,8 @@
           "width": 1078,
           "height": 1402,
           "alt": "The local review page showing a synthetic-data notice and five suggested classification paths with scores, plus a manual picker.",
-          "caption": "The local review page, with a fine-tuned model behind it."
+          "caption": "The local review page, with a fine-tuned model behind it.",
+          "title": "The review page"
         }
       },
       "placeholder": false
@@ -95,6 +96,14 @@
           "height": 470,
           "alt": "Architecture: a user asks in natural language; an LLM agent (Claude) uses MCP tools, which expose backend application services as callable capabilities, and MCP resources, which provide structured reference information; agent skills in skills.md guide the agent; the tools and resources connect to an industrial IIoT application platform and its JavaScript services, which read the database records.",
           "caption": "Integration architecture: how the LLM agent, MCP tools, MCP resources and agent skills connect to the platform and its database."
+        },
+        "screenshot": {
+          "src": "images/projects/industrial-ai-agent/sample-output.png",
+          "width": 1276,
+          "height": 698,
+          "title": "Sample output",
+          "alt": "Screenshot of the agent's result: a multi-line chart of weekly issue counts by severity grade (A to D) over five weeks, with a written note above the chart identifying a spike in one week.",
+          "caption": "Sample output on test data: a multi-line chart of weekly issue counts by severity grade. The agent's written insight: \"Spike: Grade A week of 09-12 to 09-18 (37 issues, threshold 29.6, driven by a single-day burst on 2026-09-15).\""
         }
       },
       "placeholder": false,

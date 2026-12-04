@@ -34,6 +34,8 @@ export interface MediaImage {
   height: number
   alt: string
   caption?: string
+  /** An optional heading shown above the figure. */
+  title?: string
 }
 
 export interface ProjectLink {
