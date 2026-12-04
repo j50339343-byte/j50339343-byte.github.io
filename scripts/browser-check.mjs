@@ -77,7 +77,7 @@ try {
   await open({ width: 1280, height: 900, dark: false, reducedMotion: true })
   check('page has one h1, a title and lang="en"', (await ev("document.querySelectorAll('h1').length === 1 && document.title.length > 0 && document.documentElement.lang === 'en'")))
   check('no horizontal overflow at 1280px', await ev('document.documentElement.scrollWidth <= window.innerWidth'))
-  check('project cards have equal height side by side', await ev("(() => { const h = [...document.querySelectorAll('#projects article')].map((a) => a.offsetHeight); return h.length > 1 && Math.max(...h) - Math.min(...h) <= 1 })()"))
+  check('cards in the same row have equal height', await ev("(() => { const rows = {}; for (const a of document.querySelectorAll('#projects article')) (rows[Math.round(a.getBoundingClientRect().top + scrollY)] ??= []).push(a.offsetHeight); return Object.values(rows).every((h) => Math.max(...h) - Math.min(...h) <= 1) })()"))
   check('every image has an alt attribute', await ev("[...document.images].every((i) => i.hasAttribute('alt'))"))
   await shot('desktop-light.png')
 

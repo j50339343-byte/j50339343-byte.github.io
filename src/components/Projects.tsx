@@ -12,11 +12,12 @@ export function Projects() {
   return (
     <Section id="projects" eyebrow="Featured projects" title="Things I have built">
       <ul className="grid gap-6 md:grid-cols-2">
-        {projects.map((p) => (
-          <li key={p.id} className="flex">
+        {projects.map((p, i) => (
+          <li key={p.id} className={`flex ${i === 0 ? 'md:col-span-2' : ''}`}>
             <div className="flex flex-1">
               <ProjectCard
                 project={p}
+                featured={i === 0}
                 onOpen={(proj, el) => {
                   trigger.current = el
                   setOpen(proj)

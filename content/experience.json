@@ -6,7 +6,7 @@
       "period": "2026",
       "summary": "Self-directed projects in LLM evaluation and local agent architectures.",
       "bullets": [
-        "Built qissue, a toolkit that classifies free-text quality issues into deep classification lists. A language model is constrained to valid choices, and accuracy is only reported when the labels were verified by a person.",
+        "Built qissue, an AI classification system that routes free-text quality issues into a deep classification hierarchy. A language model is constrained to valid choices, and accuracy is only reported when the labels were verified by a person.",
         "Built a local simulation of an on-premises AI agent architecture (LLM gateway, local model server, MCP tool server, mocked integrations) from open-source components only.",
         "Showed, by retraining the baselines on the same data, that most of an early fine-tuning gain came from more varied training text, and documented that finding in the project write-up."
       ],

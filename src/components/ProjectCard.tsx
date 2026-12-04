@@ -6,19 +6,27 @@ import type { Project } from '../types'
 interface Props {
   project: Project
   onOpen: (p: Project, trigger: HTMLElement) => void
+  /** A wide card (image beside the text) with the full summary, for the lead project. */
+  featured?: boolean
 }
 
 /**
  * The whole card is clickable, but the real control is the button inside the heading (an overlay via ::after),
  * so the heading stays a heading, the accessible name is the title, and keyboard users get one tab stop per card.
  */
-export function ProjectCard({ project, onOpen }: Props) {
+export function ProjectCard({ project, onOpen, featured = false }: Props) {
   const thumb = project.media.screenshot ?? project.media.architecture
   const isShot = thumb === project.media.screenshot
+  const shownTags = featured ? 6 : 4
   return (
-    <article className="group relative flex w-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-xl hover:shadow-accent/10 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent motion-reduce:transform-none">
+    <article className={`group relative flex w-full flex-col ${featured ? 'md:flex-row' : ''} overflow-hidden rounded-2xl border border-line bg-surface transition duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-xl hover:shadow-accent/10 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent motion-reduce:transform-none`}>
+      {!thumb && (
+        <div aria-hidden="true" className="flex aspect-[16/9] items-center justify-center overflow-hidden border-b border-line bg-accent-soft px-6">
+          <span className="truncate font-mono text-2xl font-semibold tracking-tight text-accent">{project.tags[0]}</span>
+        </div>
+      )}
       {thumb && (
-        <div className={`aspect-[16/9] overflow-hidden border-b border-line ${isShot ? 'bg-bg' : 'bg-white'}`}>
+        <div className={`aspect-[16/9] overflow-hidden border-b border-line ${isShot ? 'bg-bg' : 'bg-white'} ${featured ? 'md:aspect-auto md:w-[44%] md:shrink-0 md:border-b-0 md:border-r' : ''}`}>
           <img
             src={asset(thumb.src)}
             width={thumb.width}
@@ -47,16 +55,16 @@ export function ProjectCard({ project, onOpen }: Props) {
             {project.title}
           </button>
         </h3>
-        <p className="mt-3 line-clamp-4 text-muted">
+        <p className={`mt-3 text-muted ${featured ? '' : 'line-clamp-4'}`}>
           <Txt>{project.summary}</Txt>
         </p>
         <ul aria-label="Technologies" className="mt-5 flex flex-wrap gap-2">
-          {project.tags.slice(0, 4).map((t) => (
+          {project.tags.slice(0, shownTags).map((t) => (
             <li key={t} className="chip">
               {t}
             </li>
           ))}
-          {project.tags.length > 4 && <li className="chip">+{project.tags.length - 4}</li>}
+          {project.tags.length > shownTags && <li className="chip">+{project.tags.length - shownTags}</li>}
         </ul>
         <span aria-hidden="true" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent">
           View details <Arrow width={16} height={16} className="transition group-hover:translate-x-1 motion-reduce:transform-none" />

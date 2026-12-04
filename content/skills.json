@@ -4,17 +4,20 @@
       "title": "AI and LLM",
       "items": [
         "LLM applications",
+        "Text classification",
         "Small language model fine-tuning (LoRA)",
-        "Evaluation and calibration"
+        "Evaluation and calibration",
+        "scikit-learn (TF-IDF, logistic regression)"
       ]
     },
     {
       "title": "Agents and MCP",
       "items": [
         "Model Context Protocol (MCP)",
+        "Tool-using agents",
+        "AI agent development for an industrial IoT platform",
         "LLM gateways",
-        "Local model serving (vLLM)",
-        "Tool-using agents"
+        "Local model serving (vLLM)"
       ]
     },
     {
