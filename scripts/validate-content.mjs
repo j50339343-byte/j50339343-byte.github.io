@@ -91,6 +91,8 @@ if (projects) {
       else if (ids.has(p.id)) errors.push(`projects.json: duplicate id ${p.id}`)
       else ids.add(p.id)
       for (const k of ['title', 'summary', 'status']) str('projects.json', `${at}.${k}`, p[k])
+      str('projects.json', `${at}.subtitle`, p.subtitle, { optional: true })
+      if (p.architectureFirst !== undefined && typeof p.architectureFirst !== 'boolean') errors.push(`projects.json: ${at}.architectureFirst must be true or false`)
       strList('projects.json', `${at}.tags`, p.tags)
       if (p.highlights === undefined && p.sections === undefined) errors.push(`projects.json: ${at} needs highlights or sections`)
       if (p.highlights !== undefined) strList('projects.json', `${at}.highlights`, p.highlights)

@@ -52,6 +52,10 @@ export interface Project {
   title: string
   summary: string
   status: string
+  /** A line under the title. */
+  subtitle?: string
+  /** Show the architecture diagram straight after the summary (for a case study). */
+  architectureFirst?: boolean
   tags: string[]
   /** A short bullet list. Use this or `sections` (or both). */
   highlights?: string[]

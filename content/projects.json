@@ -74,77 +74,81 @@
       "placeholder": false
     },
     {
-      "id": "iot-platform-ai-agents",
-      "title": "AI agent development for an industrial IoT platform",
-      "summary": "A proof of concept that connects Claude-based AI agents to an industrial application platform, so users can ask about enterprise quality information in natural language instead of navigating the application or querying backend data.",
+      "id": "industrial-ai-agent",
+      "title": "Industrial AI Agent: Bridging AI with Industrial Systems",
+      "summary": "Explored and developed an MCP-enabled AI agent integration that connects an LLM with an industrial IIoT application platform, enabling users to retrieve manufacturing quality information through natural-language interactions.",
       "status": "Proof of concept, details kept general",
       "tags": [
-        "Claude + MCP",
-        "Industrial IoT",
-        "AI agents",
-        "skills.md",
+        "Claude",
+        "Model Context Protocol (MCP)",
+        "Industrial IIoT application platform",
         "JavaScript services",
-        "Database integration"
+        "Agent Skills"
       ],
       "links": [],
-      "media": {},
+      "media": {
+        "architecture": {
+          "src": "images/projects/industrial-ai-agent/architecture.svg",
+          "width": 1000,
+          "height": 470,
+          "alt": "Architecture: a user asks in natural language; an LLM agent (Claude) uses MCP tools, which expose backend application services as callable capabilities, and MCP resources, which provide structured reference information; agent skills in skills.md guide the agent; the tools and resources connect to an industrial IIoT application platform and its JavaScript services, which read the database records.",
+          "caption": "Integration architecture: how the LLM agent, MCP tools, MCP resources and agent skills connect to the platform and its database."
+        }
+      },
       "placeholder": false,
       "sections": [
         {
-          "heading": "Overview",
+          "heading": "Project overview",
           "paragraphs": [
-            "I built a proof of concept that integrates Claude-based AI agents with an industrial application platform. Users interact with enterprise quality-related information in natural language, instead of navigating the application or querying backend data by hand."
+            "Traditional manufacturing applications often require users to navigate structured interfaces or understand database queries to access operational information. This project explores how LLM-powered agents can make existing industrial systems more accessible through natural language."
           ]
         },
         {
-          "heading": "Problem and solution",
+          "heading": "Solution",
           "paragraphs": [
-            "Problem: getting at quality information meant navigating the application manually or querying the backend data.",
-            "Solution: the agent takes a question in natural language and uses Model Context Protocol (MCP) tools to reach backend capabilities. The tools invoke the platform's JavaScript services, which retrieve the information from the database, and the agent then generates the answer."
+            "The solution integrates an LLM agent with an industrial IIoT application platform through the Model Context Protocol (MCP)."
+          ],
+          "bullets": [
+            "LLM agent: understands user requests and determines the appropriate information or tools needed.",
+            "MCP tools: expose backend application services as callable capabilities, allowing the agent to retrieve live manufacturing quality data.",
+            "MCP resources: provide structured reference information, such as quality classifications, categories and severity definitions.",
+            "Agent skills: use domain-specific skills.md instructions to guide the agent's understanding and response behaviour.",
+            "Backend integration: connect MCP tool execution with existing application services and database records."
           ]
         },
         {
-          "heading": "Technology stack",
+          "heading": "My contributions",
           "bullets": [
-            "Claude (large language model)",
-            "Model Context Protocol (MCP): namespaces and tools",
-            "skills.md: domain-specific instructions for the agent",
-            "An industrial IoT application platform and its JavaScript services",
-            "Database integration"
+            "Explored and developed the AI agent integration.",
+            "Worked on MCP tool and resource configuration.",
+            "Developed domain-specific agent instructions using skills.md.",
+            "Integrated AI tool execution with backend application services.",
+            "Tested tool selection, response accuracy and agent behaviour."
           ]
         },
         {
-          "heading": "My technical contributions",
+          "heading": "Challenges and learnings",
+          "paragraphs": [
+            "Explored practical challenges in enterprise AI agent development, including:"
+          ],
           "bullets": [
-            "Explored and implemented the Claude-to-platform agent integration as a proof of concept.",
-            "Worked on the MCP namespace and tool integration.",
-            "Developed domain-specific skills.md instructions for the agent.",
-            "Integrated MCP tool execution with the platform's JavaScript services.",
-            "Enabled the agent to retrieve backend quality information through tool calls.",
-            "Tested the agent's behaviour, tool selection and response accuracy."
+            "Tool selection",
+            "Hallucinations",
+            "Data freshness",
+            "Instruction adherence",
+            "Response latency"
           ]
         },
         {
-          "heading": "Engineering challenges",
-          "bullets": [
-            "Excessive tool selection and unnecessary tool calls.",
-            "Hallucinated responses.",
-            "Stale database information.",
-            "Incorrect date assumptions.",
-            "Limitations in following skills.md instructions.",
-            "Slow response and execution time."
-          ]
-        },
-        {
-          "heading": "Learnings",
-          "bullets": [
-            "For an agent like this, tool selection, grounding in real data, and speed need the most attention, and a proof of concept is a good way to find that out.",
-            "Excessive tool use adds unnecessary calls and slows responses, so which tools an agent can reach, and how they are described, need deliberate design.",
-            "An instruction file such as skills.md guides an agent but is not guaranteed to be followed, so important behaviour should not depend on instructions alone.",
-            "Stale data and wrong date assumptions both lead to wrong answers, so answers about data should rest on fresh tool results with dates stated explicitly."
+          "heading": "Key takeaway",
+          "paragraphs": [
+            "Bridging AI with Industrial Intelligence.",
+            "Exploring how LLM-powered agents can transform existing manufacturing applications into AI-accessible systems through MCP, enabling natural-language interaction with enterprise services and domain knowledge."
           ]
         }
-      ]
+      ],
+      "subtitle": "Making Manufacturing Systems AI-Accessible",
+      "architectureFirst": true
     }
   ]
 }

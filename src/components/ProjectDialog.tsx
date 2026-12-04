@@ -69,6 +69,7 @@ export function ProjectDialog({ project, onClose }: Props) {
               <h2 id="project-dialog-title" className="mt-2 text-2xl font-semibold">
                 {project.title}
               </h2>
+              {project.subtitle && <p className="mt-1 font-medium text-accent">{project.subtitle}</p>}
             </div>
             <button
               type="button"
@@ -84,6 +85,8 @@ export function ProjectDialog({ project, onClose }: Props) {
             <p className="text-lg text-muted">
               <Txt>{project.summary}</Txt>
             </p>
+
+            {project.architectureFirst && project.media.architecture && <Figure img={project.media.architecture} />}
 
             {project.highlights && (
             <div>
@@ -124,15 +127,18 @@ export function ProjectDialog({ project, onClose }: Props) {
               </div>
             ))}
 
-            <ul aria-label="Technologies" className="flex flex-wrap gap-2">
-              {project.tags.map((t) => (
-                <li key={t} className="chip">
-                  {t}
-                </li>
-              ))}
-            </ul>
+            <div>
+              <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted">Technology stack</h3>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {project.tags.map((t) => (
+                  <li key={t} className="chip">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-            {project.media.architecture && <Figure img={project.media.architecture} />}
+            {!project.architectureFirst && project.media.architecture && <Figure img={project.media.architecture} />}
             {project.media.screenshot && <Figure img={project.media.screenshot} />}
 
             {project.links.length > 0 && (

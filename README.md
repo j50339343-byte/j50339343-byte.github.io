@@ -41,6 +41,8 @@ Add an object to `items` in `content/projects.json`:
   "title": "Project name",
   "summary": "One or two sentences, shown on the card.",
   "status": "Personal project",             // a short label above the title
+  "subtitle": "Optional line under the title",
+  "architectureFirst": false,               // true shows the architecture diagram right after the summary
   "tags": ["Python", "LLM"],                // the card shows the first four
   "highlights": ["A factual statement.", "Another one."],   // a short bullet list; and/or "sections": [{ "heading": "Overview", "paragraphs": ["..."], "bullets": ["..."] }]
   "links": [{ "label": "Source code", "href": "https://github.com/..." }],   // may be []

@@ -13,7 +13,7 @@
     {
       "title": "Agents and MCP",
       "items": [
-        "Model Context Protocol (MCP): namespaces and tools",
+        "Model Context Protocol (MCP): tools, resources and namespaces",
         "Domain-specific agent instructions (skills.md)",
         "Tool-using agents",
         "AI agent development for an industrial IoT platform",

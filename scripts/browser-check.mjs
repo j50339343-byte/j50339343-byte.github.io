@@ -109,7 +109,12 @@ try {
     await sleep(300)
     const ok = await ev("(() => { const d = document.querySelector('dialog'); return d.open && d.querySelectorAll('h3').length >= 1 && d.scrollWidth <= d.clientWidth + 1 })()")
     if (!ok) allOpen = false
-    if (i === nProjects - 1) await shot('dialog-last-light.png', false)
+    if (i === nProjects - 1) {
+      await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 2600, deviceScaleFactor: 1, mobile: false })
+      await sleep(250)
+      await shot('dialog-last-light.png', false)
+      await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false })
+    }
     await key('Escape', 'Escape', 27)
     await sleep(250)
   }

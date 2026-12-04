@@ -55,6 +55,7 @@ export function ProjectCard({ project, onOpen, featured = false }: Props) {
             {project.title}
           </button>
         </h3>
+        {project.subtitle && <p className="mt-1 text-sm font-medium text-accent">{project.subtitle}</p>}
         <p className={`mt-3 text-muted ${featured ? '' : 'line-clamp-4'}`}>
           <Txt>{project.summary}</Txt>
         </p>
