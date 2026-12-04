@@ -1,0 +1,136 @@
+import { useEffect, useRef } from 'react'
+import { Close, External } from './Icons'
+import { asset } from '../lib/content'
+import { Badge, isPlaceholder, Txt } from '../lib/text'
+import type { MediaImage, Project } from '../types'
+
+interface Props {
+  project: Project | null
+  onClose: () => void
+}
+
+function Figure({ img }: { img: MediaImage }) {
+  return (
+    <figure className="overflow-hidden rounded-xl border border-line bg-white">
+      <img
+        src={asset(img.src)}
+        width={img.width}
+        height={img.height}
+        alt={img.alt}
+        loading="lazy"
+        decoding="async"
+        className="mx-auto h-auto max-h-[70vh] w-auto max-w-full object-contain"
+      />
+      {img.caption && <figcaption className="border-t border-line bg-surface px-4 py-2 text-sm text-muted">{img.caption}</figcaption>}
+    </figure>
+  )
+}
+
+/** A native <dialog>: the browser provides the focus trap, Esc-to-close and returning focus to the card that opened it. */
+export function ProjectDialog({ project, onClose }: Props) {
+  const ref = useRef<HTMLDialogElement>(null)
+
+  useEffect(() => {
+    const d = ref.current
+    if (!d) return
+    if (project && !d.open) d.showModal()
+    if (!project && d.open) d.close()
+  }, [project])
+
+  // Mouse convenience: a click on the backdrop lands on the dialog element itself and closes it.
+  // Keyboard and screen-reader users have Esc and the Close button.
+  useEffect(() => {
+    const d = ref.current
+    if (!d) return
+    const onClick = (e: MouseEvent) => {
+      if (e.target === d) d.close()
+    }
+    d.addEventListener('click', onClick)
+    return () => d.removeEventListener('click', onClick)
+  }, [])
+
+  return (
+    <dialog
+      ref={ref}
+      className="project-dialog"
+      aria-labelledby="project-dialog-title"
+      onClose={onClose}
+    >
+      {project && (
+        <div>
+          <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-line bg-bg/90 px-6 py-5 backdrop-blur">
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="font-mono text-xs text-muted">
+                  <Txt>{project.status}</Txt>
+                </p>
+                {project.placeholder && <Badge>Draft</Badge>}
+              </div>
+              <h2 id="project-dialog-title" className="mt-2 text-2xl font-semibold">
+                {project.title}
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => ref.current?.close()}
+              aria-label="Close project details"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-surface hover:border-accent"
+            >
+              <Close />
+            </button>
+          </div>
+
+          <div className="space-y-8 px-6 py-8">
+            <p className="text-lg text-muted">
+              <Txt>{project.summary}</Txt>
+            </p>
+
+            <div>
+              <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted">Highlights</h3>
+              <ul className="mt-4 space-y-3">
+                {project.highlights.map((h) => (
+                  <li key={h} className="flex gap-3">
+                    <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                    <span>
+                      <Txt>{h}</Txt>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <ul aria-label="Technologies" className="flex flex-wrap gap-2">
+              {project.tags.map((t) => (
+                <li key={t} className="chip">
+                  {t}
+                </li>
+              ))}
+            </ul>
+
+            {project.media.architecture && <Figure img={project.media.architecture} />}
+            {project.media.screenshot && <Figure img={project.media.screenshot} />}
+
+            {project.links.length > 0 && (
+              <ul className="flex flex-wrap gap-3">
+                {project.links.map((l) => (
+                  <li key={l.label}>
+                    {isPlaceholder(l.href) ? (
+                      <span className="btn btn-ghost cursor-default text-muted">
+                        {l.label}: <span className="ph">link to be added</span>
+                      </span>
+                    ) : (
+                      <a href={l.href} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+                        {l.label} <External width={16} height={16} />
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      )}
+    </dialog>
+  )
+}

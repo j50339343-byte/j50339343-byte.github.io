@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "employer": "[Employer descriptor, e.g. Global manufacturing enterprise]",
+      "title": "[Job title]",
+      "period": "[Start year - End year]",
+      "summary": "[One sentence on the scope of the role.]",
+      "bullets": ["[Outcome-focused bullet. No employer names, internal systems or figures you are not free to share.]"],
+      "placeholder": true
+    },
+    {
+      "employer": "[Employer descriptor]",
+      "title": "[Job title]",
+      "period": "[Start year - End year]",
+      "summary": "[One sentence on the scope of the role.]",
+      "bullets": ["[Outcome-focused bullet.]"],
+      "placeholder": true
+    }
+  ]
+}

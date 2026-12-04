@@ -1,0 +1,41 @@
+{
+  "items": [
+    {
+      "id": "qissue",
+      "title": "qissue: quality-issue classification that knows when it can't claim accuracy",
+      "summary": "A toolkit that suggests where a free-text factory quality issue belongs in a deep classification list. A language model can only choose paths that exist, and the tool refuses to report an accuracy unless the labels behind it were verified by a person.",
+      "status": "Personal project, synthetic data only",
+      "tags": ["Python", "Small language models", "LoRA fine-tuning", "Evaluation and calibration", "scikit-learn", "FastAPI"],
+      "highlights": [
+        "The model answers multiple-choice questions over paths that exist in the list, so it cannot invent a classification. Two ways of asking were built and compared: one question per level, and one question over all paths.",
+        "Four gates stop unverified claims: a readiness check, output validation, an answer-automatically threshold that must be fitted on verified data, and an evaluation report stamped SOFTWARE TEST ONLY unless every label is human-verified.",
+        "All data is synthetic (a fictional e-bike factory). Retraining the baselines on the same data showed that most of the early gain came from more varied training text, not from fine-tuning, and the write-up says so.",
+        "A local-only review page (loopback binding, strict content-security policy, no data kept by default), 123 automated tests and 14 browser checks."
+      ],
+      "links": [{ "label": "Source code", "href": "[Repository URL, once published]" }],
+      "media": {
+        "architecture": { "src": "images/projects/qissue/architecture.svg", "width": 1240, "height": 720, "alt": "Architecture of qissue: a data pipeline of ingest, split and a readiness gate feeds a swappable scorer; a decoder asks the scorer questions about the classification list; the validated result is routed, evaluated with an honesty stamp, or shown on a local review page.", "caption": "Architecture: data pipeline, decoder, swappable scorer and the four gates." },
+        "screenshot": { "src": "images/projects/qissue/web-review.png", "width": 1078, "height": 1402, "alt": "The local review page showing a synthetic-data notice and five suggested classification paths with scores, plus a manual picker.", "caption": "The local review page, with a fine-tuned model behind it." }
+      },
+      "placeholder": false
+    },
+    {
+      "id": "on-prem-ai-agent-simulation",
+      "title": "On-prem AI agent simulation",
+      "summary": "A local sandbox that simulates an on-premises AI agent architecture, using only free and open-source components and mocked data. Everything runs locally on a laptop, and nothing connects to a real system.",
+      "status": "Personal project, mocked data only",
+      "tags": ["Docker Compose", "vLLM", "LiteLLM", "MCP", "PostgreSQL", "Python"],
+      "highlights": [
+        "The agent reaches a local model through an LLM gateway in front of a model server running on a laptop GPU, with one gateway key per agent.",
+        "A tool server built on the Python MCP SDK sits in front of mocked manufacturing-system integrations. No real systems are connected.",
+        "A mock cloud model records everything it would receive, so the data that could leave the boundary can be inspected.",
+        "Component versions are pinned, and a scripted check suite covers the tool layer."
+      ],
+      "links": [],
+      "media": {
+        "architecture": { "src": "images/projects/factory-ai-sim/architecture.svg", "width": 1000, "height": 440, "alt": "An AI agent has three paths: through an LLM gateway to a local model server, through an MCP tool server to mocked manufacturing-system integrations, and from the tool server to a mock cloud model that records what it receives.", "caption": "Three paths: model, tool and fallback." }
+      },
+      "placeholder": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "groups": [
+    { "title": "AI and LLM", "items": ["LLM applications", "Small language model fine-tuning (LoRA)", "Evaluation and calibration"] },
+    { "title": "Agents and MCP", "items": ["Model Context Protocol (MCP)", "LLM gateways", "Local model serving (vLLM)", "Tool-using agents"] },
+    { "title": "Programming", "items": ["Python", "Java", "TypeScript"] },
+    { "title": "Automation", "items": ["[Add the automation tools you use]"] },
+    { "title": "Software engineering", "items": ["Testing", "Docker and Docker Compose", "CI/CD with GitHub Actions", "PostgreSQL"] }
+  ]
+}

@@ -1,0 +1,206 @@
+@import 'tailwindcss';
+
+/* Dark mode is the .dark class on <html>, set before first paint by the script in index.html. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens. Contrast pairs were checked against WCAG AA (see README, "Design tokens"). */
+:root {
+  color-scheme: light;
+  --bg: #fbfbfa;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --accent: #0f766e;
+  --accent-fg: #ffffff;
+  --accent-soft: #f0fdfa;
+}
+.dark {
+  color-scheme: dark;
+  --bg: #0a0f1a;
+  --surface: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --border: #243044;
+  --accent: #2dd4bf;
+  --accent-fg: #042f2e;
+  --accent-soft: #0d2a2b;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.65;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 30%, transparent);
+  }
+}
+
+@layer components {
+  /* Text that still needs your content is dashed-underlined so it is easy to spot. */
+  .ph {
+    color: var(--muted);
+    text-decoration: underline dashed color-mix(in oklab, var(--muted) 60%, transparent);
+    text-underline-offset: 4px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    padding: 0.2rem 0.7rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--muted);
+    background: var(--surface);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.7rem 1.25rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition:
+      transform 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+  .btn-primary:hover {
+    background: color-mix(in oklab, var(--accent) 88%, var(--text));
+  }
+  .btn-ghost {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+  }
+  .btn-ghost:hover {
+    border-color: var(--accent);
+  }
+  .hero-glow {
+    background: radial-gradient(60% 55% at 78% 0%, color-mix(in oklab, var(--accent) 16%, transparent), transparent 70%);
+  }
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    border-radius: 0.5rem;
+    padding: 0.6rem 1rem;
+    background: var(--accent);
+    color: var(--accent-fg);
+    font-weight: 600;
+    transition: top 0.15s ease;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+}
+
+/* Scroll reveal. The hidden state applies only once the .js class is set (index.html), and never with reduced motion. */
+.js .reveal {
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+.js .reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+/* Project dialog (native <dialog>: focus trap, Esc to close and focus return are built in). */
+dialog.project-dialog {
+  margin: auto;
+  padding: 0;
+  width: min(100% - 1.5rem, 48rem);
+  max-height: min(100dvh - 2rem, 56rem);
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 30px 80px -20px rgb(2 6 23 / 0.45);
+}
+dialog.project-dialog[open] {
+  animation: dialog-in 0.22s ease;
+}
+dialog.project-dialog::backdrop {
+  background: rgb(2 6 23 / 0.6);
+  backdrop-filter: blur(4px);
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js .reveal:not(.is-visible) {
+    opacity: 1;
+    transform: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

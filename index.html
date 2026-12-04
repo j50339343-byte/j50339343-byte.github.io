@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>%SITE_TITLE%</title>
+    <meta name="description" content="%SITE_DESCRIPTION%" />
+    <meta name="author" content="%SITE_NAME%" />
+    <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0f1a" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="%SITE_TITLE%" />
+    <meta property="og:description" content="%SITE_DESCRIPTION%" />
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <!-- Sets the theme before first paint, so there is no flash. The stored choice wins; otherwise the system setting. -->
+    <script>
+      (function () {
+        var d = document.documentElement
+        d.classList.add('js')
+        var dark = matchMedia('(prefers-color-scheme: dark)').matches
+        try {
+          var t = localStorage.getItem('theme')
+          if (t === 'dark') dark = true
+          else if (t === 'light') dark = false
+        } catch (e) {}
+        if (dark) d.classList.add('dark')
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>This site needs JavaScript to display its content.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

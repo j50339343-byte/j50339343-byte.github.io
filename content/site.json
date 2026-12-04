@@ -1,0 +1,15 @@
+{
+  "name": "[Your Name]",
+  "role": "[Your title, e.g. AI Engineer]",
+  "tagline": "[One sentence: what you build, and for whom]",
+  "intro": "[Two or three sentences on your positioning: the kind of AI and software problems you take on and how you approach them.]",
+  "seo": {
+    "title": "[Your Name] | [Your title]",
+    "description": "[One sentence for search results and link previews.]"
+  },
+  "links": {
+    "github": "https://github.com/j50339343-byte",
+    "linkedin": "[Your LinkedIn URL]",
+    "email": "[you@example.com]"
+  }
+}

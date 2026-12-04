@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 720" width="1240" height="720" role="img" aria-label="Architecture of qissue: labelled issue rows are validated, split and gated; a description is classified down the taxonomy one level at a time by a swappable scorer; the result is validated, then routed, evaluated with an honesty stamp, or shown on a local page." font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>qissue architecture</title>
+<defs><marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9 z" fill="#6b7280"/></marker></defs>
+<rect x="0.5" y="0.5" width="1239" height="719" rx="12" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="40" y="34" font-size="11.5" font-weight="700" fill="#4b5563" text-anchor="start">DATA PIPELINE  (offline, files on disk)</text>
+<rect x="40" y="56" width="230" height="80" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="52" y="78" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">Your files</text>
+<text x="52" y="98" font-size="12" font-weight="400" fill="#4b5563" text-anchor="start">taxonomy.csv + issue rows</text>
+<text x="52" y="115" font-size="12" font-weight="400" fill="#4b5563" text-anchor="start">label and provenance per row</text>
+<rect x="340" y="56" width="230" height="80" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="352" y="78" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">ingest</text>
+<text x="352" y="98" font-size="12" font-weight="400" fill="#4b5563" text-anchor="start">every label must be a real path</text>
+<text x="352" y="115" font-size="12" font-weight="400" fill="#4b5563" text-anchor="start">conflicts dropped, provenance tagged</text>
+<rect x="640" y="56" width="230" height="80" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="652" y="78" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">split</text>
+<text x="652" y="98" font-size="12" font-weight="400" fill="#4b5563" text-anchor="start">whole incidents stay together</text>
+<text x="652" y="115" font-size="12" font-weight="400" fill="#4b5563" text-anchor="start">hash(seed, incident) picks side</text>
+<rect x="950" y="56" width="230" height="80" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<text x="962" y="78" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">readiness gate</text>
+<text x="962" y="98" font-size="12" font-weight="400" fill="#4b5563" text-anchor="start">enough human_verified rows?</text>
+<text x="962" y="115" font-size="12" font-weight="400" fill="#4b5563" text-anchor="start">any text on both sides? exit 1</text>
+<line x1="270" y1="96" x2="340" y2="96" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="305" y="88" font-size="11.5" font-weight="400" fill="#4b5563" text-anchor="middle">rows</text>
+<line x1="570" y1="96" x2="640" y2="96" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="605" y="88" font-size="11.5" font-weight="400" fill="#4b5563" text-anchor="middle">valid rows</text>
+<line x1="870" y1="96" x2="950" y2="96" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="910" y="88" font-size="11.5" font-weight="400" fill="#4b5563" text-anchor="middle">splits</text>
+<text x="40" y="176" font-size="11.5" font-weight="700" fill="#4b5563" text-anchor="start">CLASSIFYING ONE DESCRIPTION</text>
+<rect x="40" y="184" width="440" height="28" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="260" y="203" font-size="12.5" font-weight="400" fill="#1f2937" text-anchor="middle">issue description (free text)</text>
+<line x1="260" y1="212" x2="260" y2="240" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="40" y="240" width="440" height="180" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="52" y="262" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">Top-down beam decoder</text>
+<text x="222" y="262" font-size="11.5" font-weight="400" fill="#4b5563" text-anchor="start">or flat: one question for all paths</text>
+<rect x="56" y="278" width="84" height="56" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="98" y="301" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">section</text>
+<text x="98" y="320" font-size="11.5" font-weight="400" fill="#4b5563" text-anchor="middle">4 options</text>
+<line x1="140" y1="306" x2="156" y2="306" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="156" y="278" width="84" height="56" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="198" y="301" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">group</text>
+<text x="198" y="320" font-size="11.5" font-weight="400" fill="#4b5563" text-anchor="middle">up to 3</text>
+<line x1="240" y1="306" x2="256" y2="306" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="256" y="278" width="84" height="56" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="298" y="301" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">part</text>
+<text x="298" y="320" font-size="11.5" font-weight="400" fill="#4b5563" text-anchor="middle">up to 3</text>
+<line x1="340" y1="306" x2="356" y2="306" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="356" y="278" width="84" height="56" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="398" y="301" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">fault</text>
+<text x="398" y="320" font-size="11.5" font-weight="400" fill="#4b5563" text-anchor="middle">up to 2</text>
+<text x="56" y="360" font-size="12" font-weight="400" fill="#4b5563" text-anchor="start">each level asks: which child of the node chosen above?</text>
+<text x="56" y="380" font-size="12" font-weight="400" fill="#4b5563" text-anchor="start">the beam keeps the 3 best partial paths</text>
+<text x="56" y="400" font-size="12" font-weight="400" fill="#4b5563" text-anchor="start">a node with one child is passed through, not asked</text>
+<rect x="700" y="240" width="480" height="180" rx="10" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="712" y="410" font-size="11.5" font-weight="400" fill="#4b5563" text-anchor="start">Scorer: any function (text, questions) → probabilities. Swap it, nothing else changes.</text>
+<rect x="716" y="270" width="214" height="110" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="728" y="292" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">Word-matching baseline</text>
+<text x="728" y="312" font-size="12" font-weight="400" fill="#4b5563" text-anchor="start">TF-IDF centroid per option</text>
+<text x="728" y="329" font-size="12" font-weight="400" fill="#4b5563" text-anchor="start">fitted from the train rows</text>
+<text x="728" y="346" font-size="12" font-weight="400" fill="#4b5563" text-anchor="start">no model, runs anywhere</text>
+<rect x="950" y="270" width="214" height="110" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="962" y="292" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">Kev-0.8B + LoRA</text>
+<text x="962" y="312" font-size="12" font-weight="400" fill="#4b5563" text-anchor="start">released model, LoRA-tuned on</text>
+<text x="962" y="329" font-size="12" font-weight="400" fill="#4b5563" text-anchor="start">the train rows (GPU, minutes)</text>
+<text x="962" y="346" font-size="12" font-weight="400" fill="#4b5563" text-anchor="start">build-records + train_kev.sh</text>
+<line x1="480" y1="300" x2="700" y2="300" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="590" y="292" font-size="11.5" font-weight="400" fill="#4b5563" text-anchor="middle">level question + its options</text>
+<line x1="700" y1="350" x2="480" y2="350" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="590" y="370" font-size="11.5" font-weight="400" fill="#4b5563" text-anchor="middle">probability per option</text>
+<line x1="780" y1="136" x2="780" y2="270" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="790" y="200" font-size="11.5" font-weight="400" fill="#4b5563" text-anchor="start">train rows</text>
+<polyline points="840,136 840,166 1000,166 1000,270" fill="none" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="852" y="158" font-size="11.5" font-weight="400" fill="#4b5563" text-anchor="start">train rows → build-records → fine-tune</text>
+<line x1="660" y1="136" x2="660" y2="153" stroke="#6b7280" stroke-width="1.6"/>
+<circle cx="660" cy="162" r="9" fill="#fff" stroke="#1f2937" stroke-width="1.4"/>
+<text x="660" y="166" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle">T</text>
+<text x="676" y="166" font-size="11.5" font-weight="400" fill="#4b5563" text-anchor="start">test rows</text>
+<line x1="260" y1="420" x2="260" y2="460" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="270" y="444" font-size="11.5" font-weight="400" fill="#4b5563" text-anchor="start">best paths</text>
+<rect x="40" y="460" width="440" height="60" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<text x="52" y="482" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">validate_prediction</text>
+<text x="52" y="502" font-size="12" font-weight="400" fill="#4b5563" text-anchor="start">path exists · probabilities multiply · ordered</text>
+<line x1="260" y1="520" x2="260" y2="552" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="120" y1="552" x2="1000" y2="552" stroke="#6b7280" stroke-width="1.6"/>
+<text x="276" y="545" font-size="11.5" font-weight="400" fill="#4b5563" text-anchor="start">validated suggestions</text>
+<line x1="120" y1="552" x2="120" y2="578" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="520" y1="552" x2="520" y2="578" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="1000" y1="552" x2="1000" y2="578" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="40" y="580" width="340" height="84" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<text x="52" y="602" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">route</text>
+<text x="52" y="622" font-size="12" font-weight="400" fill="#4b5563" text-anchor="start">answer is "review" unless a threshold</text>
+<text x="52" y="639" font-size="12" font-weight="400" fill="#4b5563" text-anchor="start">was fitted on verified calibration rows</text>
+<rect x="410" y="580" width="420" height="84" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<text x="422" y="602" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">evaluate</text>
+<text x="422" y="622" font-size="12" font-weight="400" fill="#4b5563" text-anchor="start">exact path, per level, intervals, calibration</text>
+<text x="422" y="639" font-size="12" font-weight="400" fill="#4b5563" text-anchor="start">stamp: SOFTWARE TEST ONLY unless every</text>
+<text x="422" y="656" font-size="12" font-weight="400" fill="#4b5563" text-anchor="start">row is human_verified</text>
+<circle cx="806" cy="600" r="9" fill="#fff" stroke="#1f2937" stroke-width="1.4"/>
+<text x="806" y="604" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle">T</text>
+<text x="792" y="604" font-size="11.5" font-weight="400" fill="#4b5563" text-anchor="end">test rows</text>
+<rect x="860" y="580" width="320" height="84" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="872" y="602" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">review page</text>
+<text x="872" y="622" font-size="12" font-weight="400" fill="#4b5563" text-anchor="start">127.0.0.1 only, no CORS, strict CSP</text>
+<text x="872" y="639" font-size="12" font-weight="400" fill="#4b5563" text-anchor="start">nothing stored unless --feedback</text>
+<rect x="40" y="688" width="22" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<text x="70" y="700" font-size="11.5" font-weight="400" fill="#4b5563" text-anchor="start">gate: refuses to pass an unverified claim</text>
+<circle cx="400" cy="695" r="9" fill="#fff" stroke="#1f2937" stroke-width="1.4"/>
+<text x="400" y="699" font-size="11" font-weight="700" fill="#1f2937" text-anchor="middle">T</text>
+<text x="416" y="699" font-size="11.5" font-weight="400" fill="#4b5563" text-anchor="start">held-out test rows go from split to evaluate</text>
+<line x1="760" y1="695" x2="800" y2="695" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="808" y="699" font-size="11.5" font-weight="400" fill="#4b5563" text-anchor="start">the scorer is swappable</text>
+</svg>
