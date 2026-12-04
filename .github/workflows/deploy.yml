@@ -21,8 +21,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      # Publishing is blocked while any placeholder text remains. To publish a draft on purpose, set the repository
-      # variable ALLOW_PLACEHOLDERS to "true" (Settings > Secrets and variables > Actions > Variables).
+      # While any placeholder text remains, a plain "coming soon" page is published instead of the site. To publish the draft
+      # site on purpose, set the repository variable ALLOW_PLACEHOLDERS to "true" (Settings > Secrets and variables > Actions > Variables).
       STRICT_CONTENT: ${{ vars.ALLOW_PLACEHOLDERS == 'true' && '0' || '1' }}
       # '/' for a user site (<username>.github.io). For a project site use '/<repo-name>/'.
       VITE_BASE: ${{ vars.VITE_BASE || '/' }}
@@ -37,8 +37,20 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
-      - run: npm run validate
-      - run: npm run build
+      - name: Validate content, then build the site (or a holding page while placeholders remain)
+        run: |
+          set +e
+          node scripts/validate-content.mjs
+          code=$?
+          set -e
+          if [ "$code" -eq 0 ]; then
+            npm run build
+          elif [ "$code" -eq 2 ]; then
+            echo "::warning::Content still has placeholders, so a 'coming soon' page is published instead of the site."
+            node scripts/holding-page.mjs
+          else
+            exit "$code"
+          fi
 
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request'

@@ -59,7 +59,7 @@ Put images under `public/images/projects/<id>/`. `width` and `height` are the im
 Anything still to be written is wrapped in square brackets, such as `"[Your title]"`, or flagged `"placeholder": true`. On the page, placeholder text is **dashed-underlined** so it is easy to spot.
 
 - `npm run validate` lists every placeholder and exits 0.
-- With `--strict` (or `STRICT_CONTENT=1`) it exits non-zero while any remain. **The deploy workflow runs in strict mode, so nothing with placeholder text gets published by accident.** To publish a draft on purpose, set the repository variable `ALLOW_PLACEHOLDERS` to `true` (Settings, Secrets and variables, Actions, Variables).
+- With `--strict` (or `STRICT_CONTENT=1`) it exits 2 while any remain (exit 1 is reserved for real errors such as a bad URL or a missing image, which always fail). **The deploy workflow runs in strict mode: while placeholders remain it publishes a plain "coming soon" page ([`scripts/holding-page.mjs`](scripts/holding-page.mjs)) instead of the site, so a half-written portfolio is never shown and the workflow does not fail.** Once every placeholder is replaced, the next push publishes the real site. To publish the draft site on purpose, set the repository variable `ALLOW_PLACEHOLDERS` to `true` (Settings, Secrets and variables, Actions, Variables).
 
 ### Confidentiality check
 
@@ -110,7 +110,8 @@ It drives Chrome or Edge (set `CHROME` to the executable if it is not at the def
    Commit history is public. If you do not want your email in it, use your GitHub noreply address (`<id>+<username>@users.noreply.github.com`; see Settings, Emails).
 3. **Push to `main`.**
 4. **Turn on Pages:** Settings, Pages, **Source: GitHub Actions**.
-5. The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) then lints, typechecks, validates the content (strict), builds and deploys. It also runs the checks on pull requests without deploying. Watch it on the Actions tab.
+5. **Switch the Pages source to GitHub Actions straight after creating the repository.** For a repository named `<username>.github.io`, GitHub turns Pages on by itself at the first push, in "Deploy from a branch" mode, and that mode publishes your raw source files (a broken page). It cannot be switched off afterwards, only replaced, so the first successful workflow run is what fixes it.
+6. The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) then lints, typechecks, validates the content (strict), builds and deploys. It also runs the checks on pull requests without deploying. Watch it on the Actions tab.
 
 **Project site instead of a user site** (`https://<username>.github.io/<repo>/`): set the repository variable `VITE_BASE` to `/<repo>/`. Locally, `VITE_BASE=/<repo>/ npm run build` does the same.
 

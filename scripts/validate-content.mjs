@@ -1,7 +1,8 @@
 // Validates content/*.json before every build.
 //   errors       missing or malformed fields, missing images, bad URLs, a forbidden term     -> always fail
-//   placeholders "[...]", "TODO" or "placeholder": true                                      -> warn; fail with --strict
+//   placeholders "[...]", "TODO" or "placeholder": true                                      -> warn; exit 2 with --strict
 // Strict mode: `node scripts/validate-content.mjs --strict` or STRICT_CONTENT=1 (the deploy workflow uses it).
+// Exit codes: 0 fine, 1 errors, 2 only placeholders remain (the workflow then publishes a holding page, see scripts/holding-page.mjs).
 // Forbidden terms: put one term per line in .confidential-terms (git-ignored, so the list itself is never published).
 import { existsSync, readFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
@@ -125,5 +126,5 @@ console.log(`\ncontent: ${errors.length} error(s), ${placeholders.length} placeh
 if (errors.length) process.exit(1)
 if (strict && placeholders.length) {
   console.error('Strict mode: replace every placeholder (or set the ALLOW_PLACEHOLDERS repository variable to "true") before publishing.')
-  process.exit(1)
+  process.exit(2)
 }
