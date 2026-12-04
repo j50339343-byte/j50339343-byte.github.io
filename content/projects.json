@@ -67,7 +67,7 @@
           "caption": "Three paths: model, tool and fallback."
         }
       },
-      "placeholder": true
+      "placeholder": false
     }
   ]
 }

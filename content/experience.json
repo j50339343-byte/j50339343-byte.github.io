@@ -11,14 +11,6 @@
         "Showed, by retraining the baselines on the same data, that most of an early fine-tuning gain came from more varied training text, and documented that finding in the project write-up."
       ],
       "placeholder": false
-    },
-    {
-      "employer": "[Employer descriptor, e.g. Global manufacturing enterprise]",
-      "title": "[Job title]",
-      "period": "[Start year - End year]",
-      "summary": "[One sentence on the scope of the role. Keep employers and internal systems generic.]",
-      "bullets": ["[Outcome-focused bullet. No employer names, internal systems or figures you are not free to share.]"],
-      "placeholder": true
     }
   ]
 }

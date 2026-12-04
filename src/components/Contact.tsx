@@ -21,6 +21,7 @@ export function Contact() {
   const [copied, setCopied] = useState(false)
 
   async function copyEmail() {
+    if (!email) return
     try {
       await navigator.clipboard.writeText(email)
       setCopied(true)
@@ -43,13 +44,16 @@ export function Contact() {
   return (
     <Section id="contact" eyebrow="Contact" title="Let's talk">
       <ul className="grid gap-4 md:grid-cols-2">
-        <Row icon={<Github />} label="GitHub">
+        <Row icon={<Github />} label="GitHub" wide={!linkedin && !email}>
           {link(github, github.replace('https://', ''))}
         </Row>
-        <Row icon={<Linkedin />} label="LinkedIn">
-          {link(linkedin, linkedin.replace('https://', ''))}
-        </Row>
-        <Row icon={<Mail />} label="Email" wide>
+        {linkedin && (
+          <Row icon={<Linkedin />} label="LinkedIn">
+            {link(linkedin, linkedin.replace('https://', ''))}
+          </Row>
+        )}
+        {email && (
+        <Row icon={<Mail />} label="Email" wide={!!linkedin}>
           {isPlaceholder(email) ? (
             <span className="ph">{email}</span>
           ) : (
@@ -67,6 +71,7 @@ export function Contact() {
             </span>
           )}
         </Row>
+        )}
       </ul>
     </Section>
   )

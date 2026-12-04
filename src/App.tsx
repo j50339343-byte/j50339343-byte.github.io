@@ -18,8 +18,8 @@ export default function App() {
       <Nav />
       <main id="main">
         <Hero />
-        <About />
         <Projects />
+        <About />
         <Skills />
         <Experience />
         <Contact />

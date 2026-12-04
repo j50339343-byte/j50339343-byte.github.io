@@ -6,7 +6,7 @@ export interface Site {
   tagline: string
   intro: string
   seo: { title: string; description: string }
-  links: { github: string; linkedin: string; email: string }
+  links: { github: string; linkedin?: string; email?: string }
 }
 
 export interface About {

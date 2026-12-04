@@ -53,8 +53,9 @@ if (site) {
   str('site.json', 'seo.title', site.seo?.title)
   str('site.json', 'seo.description', site.seo?.description)
   url('site.json', 'links.github', site.links?.github)
-  url('site.json', 'links.linkedin', site.links?.linkedin)
-  url('site.json', 'links.email', site.links?.email, 'email')
+  // LinkedIn and email are optional: leave them out and the Contact section simply does not show them
+  if (site.links?.linkedin !== undefined) url('site.json', 'links.linkedin', site.links.linkedin)
+  if (site.links?.email !== undefined) url('site.json', 'links.email', site.links.email, 'email')
 }
 
 const about = read('about.json')

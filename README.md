@@ -25,7 +25,7 @@ npm run dev          # http://localhost:5173, reloads as you edit content/ or sr
 
 | File | Contains |
 |---|---|
-| [`content/site.json`](content/site.json) | Name, title, tagline, intro, page title and description (SEO), and your GitHub, LinkedIn and email |
+| [`content/site.json`](content/site.json) | Name, title, tagline, intro, page title and description (SEO), and your links. GitHub is required; `linkedin` and `email` are optional: leave the key out and that row is not shown |
 | [`content/about.json`](content/about.json) | The About paragraphs and the technical-interest chips |
 | [`content/projects.json`](content/projects.json) | One entry per featured project |
 | [`content/skills.json`](content/skills.json) | Skill groups; each group is a title and a list of items |
