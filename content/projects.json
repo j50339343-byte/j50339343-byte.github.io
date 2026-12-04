@@ -76,14 +76,16 @@
     {
       "id": "industrial-ai-agent",
       "title": "Industrial AI Agent: Bridging AI with Industrial Systems",
-      "summary": "Explored and developed an MCP-enabled AI agent integration that connects an LLM with an industrial IIoT application platform, enabling users to retrieve manufacturing quality information through natural-language interactions.",
+      "summary": "Explored and developed an MCP-enabled AI agent integration that connects an LLM with an industrial IIoT application platform, enabling users to retrieve manufacturing quality information through natural-language interactions, with Claude generating insights and graphs from the results.",
       "status": "Proof of concept, details kept general",
       "tags": [
         "Claude",
         "Model Context Protocol (MCP)",
         "Industrial IIoT application platform",
         "JavaScript services",
-        "Agent Skills"
+        "Agent Skills",
+        "Insight generation",
+        "Data visualisation"
       ],
       "links": [],
       "media": {
@@ -113,6 +115,7 @@
             "MCP tools: expose backend application services as callable capabilities, allowing the agent to retrieve live manufacturing quality data.",
             "MCP resources: provide structured reference information, such as quality classifications, categories and severity definitions.",
             "Agent skills: use domain-specific skills.md instructions to guide the agent's understanding and response behaviour.",
+            "Insights and graphs: Claude analyses the retrieved data and generates insights, including graphs, to help users understand it.",
             "Backend integration: connect MCP tool execution with existing application services and database records."
           ]
         },
@@ -123,6 +126,7 @@
             "Worked on MCP tool and resource configuration.",
             "Developed domain-specific agent instructions using skills.md.",
             "Integrated AI tool execution with backend application services.",
+            "Used Claude to generate insights and graphs from the retrieved data.",
             "Tested tool selection, response accuracy and agent behaviour."
           ]
         },

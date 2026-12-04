@@ -11,3 +11,6 @@ dist/
 
 # local screenshots from scripts/browser-check.mjs
 .shots/
+
+# raw originals (screenshots of real systems, for example): review for confidential data, then copy into public/images/projects/
+/images/

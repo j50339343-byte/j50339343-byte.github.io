@@ -7,7 +7,8 @@
         "Text classification",
         "Small language model fine-tuning (LoRA)",
         "Evaluation and calibration",
-        "scikit-learn (TF-IDF, logistic regression)"
+        "scikit-learn (TF-IDF, logistic regression)",
+        "Insight and graph generation with LLMs"
       ]
     },
     {
