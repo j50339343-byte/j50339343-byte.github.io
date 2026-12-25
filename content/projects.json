@@ -1,80 +1,6 @@
 {
   "items": [
     {
-      "id": "qissue",
-      "title": "qissue: an AI classification system for factory quality issues",
-      "summary": "An AI classification system that routes free-text quality issues into a four-level classification hierarchy (section, group, part, fault). A fine-tuned small language model chooses only among paths that really exist, and every output is validated before a person reviews it.",
-      "status": "Personal project, synthetic data only",
-      "tags": [
-        "Python",
-        "Kev-0.8B (small language model)",
-        "LoRA fine-tuning",
-        "scikit-learn",
-        "FastAPI",
-        "Evaluation and calibration",
-        "pytest"
-      ],
-      "highlights": [
-        "Classifies a free-text issue into one of 58 complete paths in a four-level hierarchy. The model answers multiple-choice questions over paths that exist, so it cannot invent a class.",
-        "Fine-tuned the open-source Kev-0.8B small language model with LoRA on a laptop GPU (about 30 minutes per run), and compared it against a word-matching baseline and TF-IDF with logistic regression (scikit-learn).",
-        "Built and compared two decoders: one question per level, and one question over all paths. On this example, with the original small training set, the all-paths version was about 24 points more accurate on newly worded issues.",
-        "Evaluation that shows its work: confidence intervals, paired significance tests, calibration with a 5% error-budget threshold, a shuffled-label control, and a held-out set written in different wording.",
-        "A finding the write-up reports: with more varied training text, the plain baselines rose from about 32% to 78 to 82% on newly worded issues while the fine-tuned model reached 85% (synthetic data). Most of the early gain came from the data, not from fine-tuning.",
-        "Four gates stop unverified claims: a readiness check, output validation, a threshold that must be fitted on verified data, and a SOFTWARE TEST ONLY stamp on every report until each label is human-verified.",
-        "A local-only review page (FastAPI, loopback binding, strict content-security policy), with 123 automated tests and 14 browser checks."
-      ],
-      "links": [],
-      "media": {
-        "architecture": {
-          "src": "images/projects/qissue/architecture.svg",
-          "width": 1240,
-          "height": 720,
-          "alt": "Architecture of qissue: a data pipeline of ingest, split and a readiness gate feeds a swappable scorer; a decoder asks the scorer questions about the classification list; the validated result is routed, evaluated with an honesty stamp, or shown on a local review page.",
-          "caption": "Architecture: data pipeline, decoder, swappable scorer and the four gates."
-        },
-        "screenshot": {
-          "src": "images/projects/qissue/web-review.png",
-          "width": 1078,
-          "height": 1402,
-          "alt": "The local review page showing a synthetic-data notice and five suggested classification paths with scores, plus a manual picker.",
-          "caption": "The local review page, with a fine-tuned model behind it.",
-          "title": "The review page"
-        }
-      },
-      "placeholder": false
-    },
-    {
-      "id": "on-prem-ai-agent-simulation",
-      "title": "On-prem AI agent simulation",
-      "summary": "A local sandbox that simulates an on-premises AI agent architecture, using only free and open-source components and mocked data. Everything runs locally on a laptop, and nothing connects to a real system.",
-      "status": "Personal project, mocked data only",
-      "tags": [
-        "Docker Compose",
-        "vLLM",
-        "LiteLLM",
-        "MCP",
-        "PostgreSQL",
-        "Python"
-      ],
-      "highlights": [
-        "The agent reaches a local model through an LLM gateway in front of a model server running on a laptop GPU, with one gateway key per agent.",
-        "A tool server built on the Python MCP SDK sits in front of mocked manufacturing-system integrations. No real systems are connected.",
-        "A mock cloud model records everything it would receive, so the data that could leave the boundary can be inspected.",
-        "Component versions are pinned, and a scripted check suite covers the tool layer."
-      ],
-      "links": [],
-      "media": {
-        "architecture": {
-          "src": "images/projects/factory-ai-sim/architecture.svg",
-          "width": 1000,
-          "height": 440,
-          "alt": "An AI agent has three paths: through an LLM gateway to a local model server, through an MCP tool server to mocked manufacturing-system integrations, and from the tool server to a mock cloud model that records what it receives.",
-          "caption": "Three paths: model, tool and fallback."
-        }
-      },
-      "placeholder": false
-    },
-    {
       "id": "industrial-ai-agent",
       "title": "Industrial AI Agent: Bridging AI with Industrial Systems",
       "summary": "Explored and developed an MCP-enabled AI agent integration that connects an LLM with an industrial IIoT application platform, enabling users to retrieve manufacturing quality information through natural-language interactions, with Claude generating insights and graphs from the results.",
@@ -162,6 +88,102 @@
       ],
       "subtitle": "Making Manufacturing Systems AI-Accessible",
       "architectureFirst": true
+    },
+    {
+      "id": "qissue",
+      "title": "qissue: an AI classification system for factory quality issues",
+      "summary": "An AI classification system that routes free-text quality issues into a four-level classification hierarchy (section, group, part, fault). A fine-tuned small language model chooses only among paths that really exist, and every output is validated before a person reviews it.",
+      "status": "Personal project, synthetic data only",
+      "tags": [
+        "Python",
+        "Kev-0.8B (small language model)",
+        "LoRA fine-tuning",
+        "scikit-learn",
+        "FastAPI",
+        "Evaluation and calibration",
+        "pytest"
+      ],
+      "highlights": [
+        "Classifies a free-text issue into one of 58 complete paths in a four-level hierarchy. The model answers multiple-choice questions over paths that exist, so it cannot invent a class.",
+        "Fine-tuned the open-source Kev-0.8B small language model with LoRA on a laptop GPU (about 30 minutes per run), and compared it against a word-matching baseline and TF-IDF with logistic regression (scikit-learn).",
+        "Built and compared two decoders: one question per level, and one question over all paths. On this example, with the original small training set, the all-paths version was about 24 points more accurate on newly worded issues.",
+        "Evaluation that shows its work: confidence intervals, paired significance tests, calibration with a 5% error-budget threshold, a shuffled-label control, and a held-out set written in different wording.",
+        "A finding the write-up reports: with more varied training text, the plain baselines rose from about 32% to 78 to 82% on newly worded issues while the fine-tuned model reached 85% (synthetic data). Most of the early gain came from the data, not from fine-tuning.",
+        "Four gates stop unverified claims: a readiness check, output validation, a threshold that must be fitted on verified data, and a SOFTWARE TEST ONLY stamp on every report until each label is human-verified.",
+        "A local-only review page (FastAPI, loopback binding, strict content-security policy), with 123 automated tests and 14 browser checks."
+      ],
+      "links": [],
+      "media": {
+        "architecture": {
+          "src": "images/projects/qissue/architecture.svg",
+          "width": 1240,
+          "height": 720,
+          "alt": "Architecture of qissue: a data pipeline of ingest, split and a readiness gate feeds a swappable scorer; a decoder asks the scorer questions about the classification list; the validated result is routed, evaluated with an honesty stamp, or shown on a local review page.",
+          "caption": "Architecture: data pipeline, decoder, swappable scorer and the four gates."
+        },
+        "screenshot": {
+          "src": "images/projects/qissue/web-review.png",
+          "width": 1078,
+          "height": 1402,
+          "alt": "The local review page showing a synthetic-data notice and five suggested classification paths with scores, plus a manual picker.",
+          "caption": "The local review page, with a fine-tuned model behind it.",
+          "title": "The review page"
+        }
+      },
+      "placeholder": false
+    },
+    {
+      "id": "smart-parking",
+      "title": "Smart Parking Mobile App: Parking Allocation and Navigation",
+      "summary": "An IoT-enabled smart parking solution that integrates real-time parking allocation, cloud services and navigation, with an online payment gateway.",
+      "status": "Personal project",
+      "tags": [
+        "IoT",
+        "Mobile app",
+        "Cloud services",
+        "Real-time parking allocation",
+        "Navigation",
+        "Online payment gateway"
+      ],
+      "highlights": [
+        "Integrates real-time parking allocation, cloud services and navigation in one IoT-enabled solution.",
+        "Improved parking space utilisation by 50% and reduced average parking spot-finding time by 70%.",
+        "Integrated an online payment gateway, reducing parking exit time by 50%."
+      ],
+      "links": [],
+      "media": {},
+      "placeholder": false
+    },
+    {
+      "id": "on-prem-ai-agent-simulation",
+      "title": "On-prem AI agent simulation",
+      "summary": "A local sandbox that simulates an on-premises AI agent architecture, using only free and open-source components and mocked data. Everything runs locally on a laptop, and nothing connects to a real system.",
+      "status": "Personal project, mocked data only",
+      "tags": [
+        "Docker Compose",
+        "vLLM",
+        "LiteLLM",
+        "MCP",
+        "PostgreSQL",
+        "Python"
+      ],
+      "highlights": [
+        "The agent reaches a local model through an LLM gateway in front of a model server running on a laptop GPU, with one gateway key per agent.",
+        "A tool server built on the Python MCP SDK sits in front of mocked manufacturing-system integrations. No real systems are connected.",
+        "A mock cloud model records everything it would receive, so the data that could leave the boundary can be inspected.",
+        "Component versions are pinned, and a scripted check suite covers the tool layer."
+      ],
+      "links": [],
+      "media": {
+        "architecture": {
+          "src": "images/projects/factory-ai-sim/architecture.svg",
+          "width": 1000,
+          "height": 440,
+          "alt": "An AI agent has three paths: through an LLM gateway to a local model server, through an MCP tool server to mocked manufacturing-system integrations, and from the tool server to a mock cloud model that records what it receives.",
+          "caption": "Three paths: model, tool and fallback."
+        }
+      },
+      "placeholder": false
     }
   ]
 }

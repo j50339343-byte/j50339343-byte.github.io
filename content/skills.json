@@ -1,48 +1,84 @@
 {
   "groups": [
     {
-      "title": "AI and LLM",
+      "title": "Technology consulting and business analysis",
       "items": [
-        "LLM applications",
-        "Text classification",
+        "Business requirements analysis",
+        "Functional Requirements Documents (FRD)",
+        "Stakeholder and client management",
+        "Solution design and architecture"
+      ]
+    },
+    {
+      "title": "Project delivery and implementation",
+      "items": [
+        "Agile/Scrum",
+        "Project coordination",
+        "User Acceptance Testing (UAT)",
+        "Change management"
+      ]
+    },
+    {
+      "title": "Enterprise technology and integration",
+      "items": [
+        "Enterprise systems",
+        "System integration",
+        "REST APIs",
+        "Industrial IoT (IIoT)"
+      ]
+    },
+    {
+      "title": "AI and automation",
+      "items": [
+        "Applied LLMs",
+        "Model Context Protocol (MCP)",
+        "AI agent integration",
         "Small language model fine-tuning (LoRA)",
-        "Evaluation and calibration",
-        "scikit-learn (TF-IDF, logistic regression)",
-        "Insight and graph generation with LLMs"
+        "Model evaluation and calibration",
+        "Local model serving (vLLM, LLM gateway)"
       ]
     },
     {
-      "title": "Agents and MCP",
+      "title": "Programming and frameworks",
       "items": [
-        "Model Context Protocol (MCP): tools, resources and namespaces",
-        "Domain-specific agent instructions (skills.md)",
-        "Tool-using agents",
-        "AI agent development for an industrial IoT platform",
-        "LLM gateways",
-        "Local model serving (vLLM)"
-      ]
-    },
-    {
-      "title": "Programming",
-      "items": [
-        "Python",
         "Java",
+        "Spring Boot",
+        "Angular",
+        "JavaScript",
+        "PL/SQL",
+        "Python",
         "TypeScript"
       ]
     },
     {
-      "title": "Automation",
+      "title": "Cloud and DevOps",
       "items": [
-        "PowerShell and shell scripting",
-        "GitHub Actions workflows"
+        "AWS Lambda",
+        "AWS Cognito",
+        "API Gateway",
+        "AWS SAM",
+        "CloudFormation",
+        "Docker",
+        "GitHub Actions"
       ]
     },
     {
-      "title": "Software engineering",
+      "title": "Security",
       "items": [
-        "Testing",
-        "Docker and Docker Compose",
-        "PostgreSQL"
+        "Keycloak",
+        "RHSSO",
+        "OAuth 2.0",
+        "MFA",
+        "RBAC",
+        "Active Directory"
+      ]
+    },
+    {
+      "title": "Databases",
+      "items": [
+        "Oracle Database",
+        "PostgreSQL",
+        "MySQL"
       ]
     }
   ]

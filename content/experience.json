@@ -1,14 +1,54 @@
 {
   "items": [
     {
-      "employer": "Independent",
-      "title": "Personal AI and software projects",
-      "period": "2026",
-      "summary": "Self-directed projects in LLM evaluation and local agent architectures.",
+      "employer": "Manufacturing technology organisation, Singapore",
+      "title": "Software Engineer",
+      "period": "January 2026 to Present",
+      "summary": "Developing an enterprise AI solution within an industrial IIoT platform, turning manufacturing and quality needs into integrated AI capabilities that improve access to information.",
       "bullets": [
-        "Built qissue, an AI classification system that routes free-text quality issues into a deep classification hierarchy. A language model is constrained to valid choices, and accuracy is only reported when the labels were verified by a person.",
-        "Built a local simulation of an on-premises AI agent architecture (LLM gateway, local model server, MCP tool server, mocked integrations) from open-source components only.",
-        "Showed, by retraining the baselines on the same data, that most of an early fine-tuning gain came from more varied training text, and documented that finding in the project write-up."
+        "Engage manufacturing and business stakeholders to identify operational challenges, gather requirements and translate them into Functional Requirements Documents (FRDs), functional specifications, workflows and system integration designs.",
+        "Act as the technical liaison between business stakeholders and engineering teams, facilitating solution discussions, aligning technical approaches with operational objectives and resolving implementation challenges.",
+        "Lead Agile/Scrum sprint coordination and development across a five-engineer team, managing cross-system dependencies and aligning deliverables with business priorities.",
+        "Coordinate User Acceptance Testing (UAT) with business stakeholders, validating functionality against operational requirements ahead of deployment.",
+        "Support change management and implementation across overseas factory teams: stakeholder alignment, system integration, deployment and go-live readiness."
+      ],
+      "placeholder": false
+    },
+    {
+      "employer": "Technology solutions company, Singapore",
+      "title": "Senior Software Engineer",
+      "period": "July 2025 to December 2025",
+      "summary": "Led and coordinated software delivery across development teams, from solution design to deployment, against client requirements.",
+      "bullets": [
+        "Served as the primary technical liaison between clients, vendors and engineering teams, translating business objectives and user requirements into functional and technical solutions.",
+        "Prepared and reviewed Functional Requirements Documents (FRDs), clarifying requirements and keeping client expectations aligned with the proposed technical solution.",
+        "Coordinated User Acceptance Testing (UAT) with business stakeholders, managing defects to make sure solutions met the agreed requirements.",
+        "Mentored developers and coordinated cross-functional delivery using Agile/Scrum to manage priorities and deliverables."
+      ],
+      "placeholder": false
+    },
+    {
+      "employer": "Technology solutions company, Singapore",
+      "title": "Software Engineer",
+      "period": "December 2022 to June 2025",
+      "summary": "Enterprise system migration, authentication and security, and serverless cloud delivery.",
+      "bullets": [
+        "Led end-to-end enterprise system migrations, coordinating architectural planning, security compliance and production deployment against business and operational requirements.",
+        "Took part in business requirements analysis and solution design, turning functional needs into workflows, technical specifications and implementation approaches.",
+        "Designed and integrated enterprise authentication solutions using Java Spring Boot, Angular, RHSSO and Oracle Database.",
+        "Implemented a Zero Trust security framework using Keycloak, OAuth 2.0, MFA, RBAC and Active Directory to strengthen enterprise access control.",
+        "Improved application performance by 50% through codebase optimisation and PostgreSQL database tuning on AWS Lambda.",
+        "Automated CI/CD deployment pipelines with AWS SAM and CloudFormation, reducing manual deployment effort by 40%, and integrated AWS Cognito and API Gateway for serverless delivery."
+      ],
+      "placeholder": false
+    },
+    {
+      "employer": "Warehouse automation company, Malaysia",
+      "title": "Software System Support Engineer (Internship)",
+      "period": "June 2022 to September 2022",
+      "summary": "Warehouse intralogistics automation projects, including robotic picking change orders.",
+      "bullets": [
+        "Delivered automation enhancements for a pharmaceutical intralogistics robot-picking project: movement logic, APIs and customised Oracle WarehouseManager screens."
       ],
       "placeholder": false
     }
