@@ -4,13 +4,13 @@
       "employer": "Manufacturing technology organisation, Singapore",
       "title": "Software Engineer",
       "period": "January 2026 to Present",
-      "summary": "Developing an enterprise AI solution within an industrial IIoT platform, turning manufacturing and quality needs into integrated AI capabilities that improve access to information.",
+      "summary": "Drove the development of a global manufacturing quality management system, translating manufacturing and quality operational requirements into system functionalities, workflows and integration specifications to streamline quality management processes and improve operational efficiency.",
       "bullets": [
         "Engage manufacturing and business stakeholders to identify operational challenges, gather requirements and translate them into Functional Requirements Documents (FRDs), functional specifications, workflows and system integration designs.",
         "Act as the technical liaison between business stakeholders and engineering teams, facilitating solution discussions, aligning technical approaches with operational objectives and resolving implementation challenges.",
-        "Lead Agile/Scrum sprint coordination and development across a five-engineer team, managing cross-system dependencies and aligning deliverables with business priorities.",
-        "Coordinate User Acceptance Testing (UAT) with business stakeholders, validating functionality against operational requirements ahead of deployment.",
-        "Support change management and implementation across overseas factory teams: stakeholder alignment, system integration, deployment and go-live readiness."
+        "Lead Agile/Scrum sprint coordination and development execution across a five-engineer team, managing cross-system dependencies and aligning deliverables with business priorities.",
+        "Contributed to solution architecture and integration design across manufacturing applications and related enterprise data sources.",
+        "Support change management and implementation activities across overseas factory teams: stakeholder alignment, system integration, deployment and go-live readiness."
       ],
       "placeholder": false
     },
